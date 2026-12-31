@@ -2,13 +2,10 @@
 import numpy as np
 import pandas as pd
 
+from src.readable import words
+
 # Example compute levels chosen by us. They are NOT proven AGI thresholds.
-MILESTONES = {
-    "10^26 FLOP": 1e26,
-    "10^27 FLOP": 1e27,
-    "10^28 FLOP": 1e28,
-    "10^29 FLOP": 1e29,
-}
+MILESTONES = {f"{words(level)} FLOP": level for level in [1e26, 1e27, 1e28, 1e29]}
 
 
 def frontier_models(models):
@@ -24,14 +21,14 @@ class MilestoneChecker:
         self.milestones = milestones
 
     def what_if(self, speed=1.0):
-        """speed 1 = current trend, 0.5 = half as fast, 2 = twice as fast."""
+        """Change the growth speed. 1 = today's trend, 0.5 = half as fast, 2 = twice."""
         table = self.forecast.copy()
-        logs = np.log10(table[["estimate", "low", "high"]])
-        slope = logs["estimate"].iloc[1] - logs["estimate"].iloc[0]
-        steps = np.arange(1, len(table) + 1)
-        shift = (speed - 1) * slope * steps
-        for column in logs:
-            table[column] = 10 ** (logs[column] + shift)
+        # growth per year in log10 units, taken from the first two forecast years
+        slope = np.log10(table["estimate"].iloc[1]) - np.log10(table["estimate"].iloc[0])
+        for i in range(len(table)):
+            extra = (speed - 1) * slope * (i + 1)
+            for column in ["estimate", "low", "high"]:
+                table.loc[i, column] = table.loc[i, column] * 10 ** extra
         return table
 
     def check(self, speed=1.0):

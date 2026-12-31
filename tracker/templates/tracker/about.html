@@ -1,0 +1,10 @@
+{% extends "tracker/base.html" %}{% block content %}<div class="card">
+<p><b>Scope:</b> we study three countries: the United States, China and the United Kingdom.</p>
+<p><b>Data:</b> Epoch AI, Data on AI Models (CC BY); Our World in Data / CSET publications (CC BY).</p>
+<p><b>Method:</b> linear regression (NumPy) on log10 values, assuming growth stays exponential.</p>
+<p><b>Limits:</b> many models have missing values, recent years can be incomplete, and past trends may not continue.</p>
+</div>
+<div class="card"><h3 style="margin-top:0">Data quality</h3>
+<p>Missing values are left empty, not guessed. Charts and forecasts use only models that have the value they need.</p>
+<table class="t"><tr><th>Column</th><th>Missing</th><th>Share</th></tr>
+{% for q in quality %}<tr><td>{{ q.label }}</td><td>{{ q.missing }}</td><td>{{ q.percent }}%</td></tr>{% endfor %}</table></div>{% endblock %}

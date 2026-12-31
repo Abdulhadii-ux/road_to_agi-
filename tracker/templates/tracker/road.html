@@ -1,0 +1,59 @@
+{% extends "tracker/base.html" %}{% block content %}
+<div class="card">
+ <h2 style="margin-top:0">What is AGI?</h2>
+ <p>AGI (artificial general intelligence) has no single agreed definition. Three common ones:</p>
+ <ul>
+  <li><b>Economic:</b> OpenAI's charter calls it highly autonomous systems that outperform humans at most economically valuable work.</li>
+  <li><b>Cognitive:</b> machines that can do the cognitive tasks people typically can (Legg and Goertzel, who popularized the term).</li>
+  <li><b>Levels:</b> Google DeepMind (2023) rates systems by performance and generality instead of one yes/no line.</li>
+ </ul>
+ <div class="scroll"><table class="t"><tr><th>Level</th><th>Performance compared with skilled adults</th></tr>
+ <tr><td>1 Emerging</td><td>Equal to or somewhat better than an unskilled human</td></tr>
+ <tr><td>2 Competent</td><td>At least the 50th percentile</td></tr>
+ <tr><td>3 Expert</td><td>At least the 90th percentile</td></tr>
+ <tr><td>4 Virtuoso</td><td>At least the 99th percentile</td></tr>
+ <tr><td>5 Superhuman</td><td>Outperforms all humans</td></tr></table></div>
+ <p><small>In 2023 the authors suggested leading chatbots were examples of "emerging" AGI, which is debated.</small></p>
+</div>
+
+<div class="card">
+ <h2 style="margin-top:0">What do AI researchers expect?</h2>
+ <p>AI Impacts surveyed machine learning researchers three times. "High-level machine intelligence" means unaided machines doing every task better and more cheaply than human workers.</p>
+ <div class="scroll"><table class="t"><tr><th>Survey</th><th>Chance of human-level AI</th></tr>
+ <tr><td>2016</td><td>50% within 45 years</td></tr>
+ <tr><td>2022</td><td>50% by about 2059 (37 years)</td></tr>
+ <tr><td>2023 (2,778 researchers)</td><td>10% by 2027 and 50% by 2047</td></tr></table></div>
+ <p class="note">The 2023 estimate was 13 years earlier than the 2022 one. Opinions moved that much in one year, which shows how uncertain these forecasts are. They are opinions, not measurements. The same 2023 survey put full automation of all human jobs at 10% by 2037 and 50% by 2116.</p>
+</div>
+
+<div class="card">
+ <h2 style="margin-top:0">What it takes to keep moving toward AGI</h2>
+ <p>Nobody knows whether more scale alone gets there. What research does show is that AI progress has been driven by <b>scale</b>: more compute, power, chips, money and data. Each one is also a possible bottleneck.</p>
+</div>
+
+<div class="card scroll"><table class="t">
+<tr><th>Ingredient</th><th>Why it matters</th><th>Where we are (Epoch AI figures)</th><th>What could slow it</th></tr>
+<tr><td><b>Training compute</b></td><td>More compute for training has consistently led to better models.</td><td>Frontier language models: about 5x per year since 2020.</td><td>Needs every item below.</td></tr>
+<tr><td><b>AI chips</b></td><td>Chips supply the compute.</td><td>Total chip computing power grows about 3.4x per year.</td><td>Manufacturing and packaging capacity.</td></tr>
+<tr><td><b>Money</b></td><td>Bigger runs and data centers cost more.</td><td>Training costs rise about 3.5x per year.</td><td>Investors stop funding growth.</td></tr>
+<tr><td><b>Power and data centers</b></td><td>Chips need electricity.</td><td>The biggest data centers approach a gigawatt. A gigawatt-scale site takes about 2 years to build.</td><td>Epoch expects power to bind first.</td></tr>
+<tr><td><b>Data</b></td><td>Models learn from data.</td><td>Epoch's 2024 analysis expected quality text data to be a limit within years, but not to stop scaling before 2030. Images, video and audio add more.</td><td>Running out of good data, copyright limits.</td></tr>
+<tr><td><b>Better algorithms</b></td><td>Better methods get more from the same compute.</td><td>Not measured in our dataset.</td><td>Hard to predict.</td></tr>
+</table></div>
+
+<div class="card">
+ <h3 style="margin-top:0">Does our data agree?</h3>
+ {% if trend %}
+ <p>Our trend for the <b>largest model of 2030</b> is about <b>{{ trend.estimate }} FLOP</b> (range {{ trend.low }} to {{ trend.high }}).
+ Epoch's analysis of power, chips, data and latency concluded that training runs of about 200 octillion FLOP (2e29) are likely feasible by 2030. The two figures are the same order of magnitude, which supports the idea that the trend can continue, but it only says it is <i>possible</i>, not that it will happen.</p>
+ {% else %}<p>Not enough data to compute our trend.</p>{% endif %}
+</div>
+
+<div class="card">
+ <h3 style="margin-top:0">What nobody knows</h3>
+ <p>Whether more compute is enough for AGI, what AGI exactly means, and whether companies will keep investing. This app shows what the trends could allow, not when AGI will arrive.</p>
+</div>
+
+<div class="card"><small><b>Sources:</b> AI Impacts, <i>Thousands of AI Authors on the Future of AI</i> (arXiv 2401.02843) and earlier Expert Surveys on Progress in AI; Morris et al., <i>Levels of AGI</i> (arXiv 2311.02462); Epoch AI, <a href="https://epoch.ai/data-trends">Data and trends</a> and
+<a href="https://epoch.ai/blog/can-ai-scaling-continue-through-2030">Can AI scaling continue through 2030?</a> (2024). Figures were checked in December 2026 and change over time.</small></div>
+{% endblock %}

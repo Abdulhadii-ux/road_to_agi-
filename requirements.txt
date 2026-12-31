@@ -2,8 +2,6 @@ pandas
 numpy
 matplotlib
 seaborn
-plotly
-scikit-learn
-streamlit
-pytest
 pillow
+django
+pytest

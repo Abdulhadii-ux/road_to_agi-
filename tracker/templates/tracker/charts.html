@@ -1,0 +1,4 @@
+{% extends "tracker/base.html" %}{% block content %}
+<p>Static charts (Matplotlib/Seaborn, also saved as PNG in the <code>charts/</code> folder) and the animated company race (FuncAnimation).</p>
+{% for n in names %}<div class="card"><img src="{% url 'chart_file' n %}?dataset={{ dataset }}" alt="{{ n }}"></div>{% endfor %}
+{% endblock %}

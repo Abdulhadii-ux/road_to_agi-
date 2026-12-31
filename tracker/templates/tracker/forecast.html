@@ -1,0 +1,19 @@
+{% extends "tracker/base.html" %}{% block content %}
+<p><b>What this is:</b> a straight-line fit on the logarithm of the values, extended into the future. The shaded band is an approximate 95% range for a single model. R² and MAE are measured on the newest models the fit did not see (negative R² means the line predicts them worse than their average).</p>
+<form method="get"><input type="hidden" name="dataset" value="{{ dataset }}">
+ <label>Measure<select name="column">{% for key, name in labels.items %}<option value="{{ key }}" {% if key == column %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+ <label>Forecast up to<input type="number" name="end_year" min="2028" max="2035" value="{{ end_year }}"></label>
+ <button>Update</button></form>
+{% if error %}<div class="note">{{ error }}</div>{% else %}
+<div class="card">{{ chart|safe }}</div>
+<div class="card">Test on the newest data: R² = <b>{{ metrics.r2|floatformat:2 }}</b>, MAE = <b>{{ metrics.mae_log10|floatformat:2 }}</b> (log10 units).
+ <br><small>Trained on {{ metrics.train_size }} older models, tested on {{ metrics.test_size }} newer ones.</small></div>
+<div class="card scroll">{{ table|safe }}</div>
+{% if backtest %}<div class="card">
+ <h3 style="margin-top:0">Does the method work? Backtest</h3>
+ <p>We pretend it is {{ backtest.cutoff }}: the model sees only the largest model of each year up to {{ backtest.cutoff }}, then forecasts later years. We compare with what really happened.</p>
+ <p class="note"><b>Result:</b> {{ backtest.inside }} of {{ backtest.total }} real values fell inside the forecast range.</p>
+ <div class="scroll"><table class="t"><tr><th>Year</th><th>Actual</th><th>Forecast</th><th>Range</th><th>Inside?</th></tr>
+ {% for r in backtest.rows %}<tr><td>{{ r.year }}</td><td>{{ r.actual }}</td><td>{{ r.estimate }}</td><td>{{ r.range }}</td><td>{{ r.inside }}</td></tr>{% endfor %}</table></div>
+</div>{% endif %}{% endif %}
+{% endblock %}

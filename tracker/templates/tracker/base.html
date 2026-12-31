@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AGI Radar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:system-ui,sans-serif;margin:0;color:#1a1a1a;background:#f6f7f9}
+header{background:#13233a;color:#fff;padding:14px 24px}
+header h1{margin:0;font-size:22px} header p{margin:2px 0 0;opacity:.75;font-size:13px}
+nav{background:#fff;border-bottom:1px solid #ddd;padding:8px 24px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+nav a{color:#13233a;text-decoration:none;font-weight:600} nav .sp{margin-left:auto}
+main{max-width:980px;margin:20px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:8px;padding:16px;margin-bottom:16px}
+.cards{display:flex;gap:16px;flex-wrap:wrap}.cards .card{flex:1;min-width:200px}
+.big{font-size:28px;font-weight:700}
+img,svg{max-width:100%;height:auto} form{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+label{font-size:13px;display:flex;flex-direction:column;gap:3px}
+button,.btn{background:#13233a;color:#fff;border:0;padding:7px 14px;border-radius:5px;cursor:pointer;text-decoration:none;font-size:14px}
+.t{border-collapse:collapse;font-size:13px}.t td,.t th{border:1px solid #ddd;padding:4px 8px}
+.scroll{overflow-x:auto}.note{background:#fff8e1;border:1px solid #f0d98a;padding:10px;border-radius:6px;font-size:14px}
+</style></head><body>
+<header><h1>📡 AGI Radar</h1><p>How fast is AI moving, and where could it be heading?</p></header>
+<nav>
+ <a href="{% url 'overview' %}?dataset={{ dataset }}">Overview</a>
+ <a href="{% url 'explore' %}?dataset={{ dataset }}">Explore</a>
+ <a href="{% url 'forecast' %}?dataset={{ dataset }}">Forecast</a>
+ <a href="{% url 'milestones' %}?dataset={{ dataset }}">Milestones</a>
+ <a href="{% url 'road' %}?dataset={{ dataset }}">AGI facts</a>
+ <a href="{% url 'risks' %}?dataset={{ dataset }}">Risks</a>
+ <a href="{% url 'about' %}?dataset={{ dataset }}">About</a>
+ <span class="sp">Dataset:
+  <a href="?dataset=notable">{% if dataset == 'notable' %}<u>Notable</u>{% else %}Notable{% endif %}</a> |
+  <a href="?dataset=all">{% if dataset == 'all' %}<u>All models</u>{% else %}All models{% endif %}</a></span>
+</nav>
+<main>{% block content %}{% endblock %}</main></body></html>

@@ -1,4 +1,5 @@
 """Load, clean and save both datasets."""
+from src.animation import save_race
 from src.charts import StaticCharts
 from src.data_cleaner import DataCleaner
 from src.data_loader import DataLoader
@@ -43,3 +44,6 @@ print("\nFrontier model test results:", Forecaster(frontier).evaluate())
 for speed in [0.5, 1.0, 2.0]:
     print(f"\nMilestones at {speed}x the current trend:")
     print(checker.check(speed).to_string(index=False))
+
+save_race(models)
+print("Saved charts/race.gif")
